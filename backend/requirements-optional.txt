@@ -1,0 +1,5 @@
+# Optional Deep Learning & Firebase Admin dependencies
+# Note: TensorFlow currently provides official wheels for Python 3.9-3.12 (not yet Python 3.15).
+# Install these in a Python 3.11/3.12 virtual environment to train or serve the real Keras model:
+tensorflow>=2.16.1
+firebase-admin>=6.5.0
