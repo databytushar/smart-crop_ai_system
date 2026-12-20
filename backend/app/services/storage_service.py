@@ -29,6 +29,8 @@ def _verify_password(password: str, expected_hash: str, salt: str) -> bool:
 
 
 def _create_token(user_id: str, email: str, name: str) -> str:
+    if not settings.DEMO_AUTH_SECRET:
+        raise ValueError("Demo authentication requires a configured signing secret.")
     payload = {
         "uid": user_id,
         "email": email,
@@ -42,6 +44,8 @@ def _create_token(user_id: str, email: str, name: str) -> str:
 
 
 def verify_demo_token(token: str) -> Optional[dict[str, Any]]:
+    if not settings.DEMO_AUTH_SECRET:
+        return None
     try:
         parts = token.split(".")
         if len(parts) != 2:

@@ -44,11 +44,13 @@ class Settings:
     FIREBASE_CREDENTIALS_PATH: str = os.getenv("FIREBASE_CREDENTIALS_PATH", "").strip()
 
     # Local SQLite database for local demo auth, history persistence & contact inquiries
-    SQLITE_DB_PATH: Path = BASE_DIR / os.getenv("SQLITE_DB_PATH", "app/data/smartcrop.db")
+    SQLITE_DB_PATH: Path = BASE_DIR / os.getenv(
+        "SQLITE_DB_PATH", "/tmp/smartcrop.db" if os.getenv("VERCEL") else "app/data/smartcrop.db"
+    )
 
     # Local demo auth signing secret
     DEMO_AUTH_SECRET: str = os.getenv(
-        "DEMO_AUTH_SECRET", "smart-crop-ai-local-demo-secret-change-in-production"
+        "DEMO_AUTH_SECRET", "" if os.getenv("VERCEL") else "smart-crop-ai-local-demo-secret-change-in-production"
     )
 
 

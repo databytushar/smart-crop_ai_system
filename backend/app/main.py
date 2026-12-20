@@ -217,6 +217,8 @@ def submit_contact(payload: ContactRequest) -> dict:
 # ---------- Local Demo Auth Fallback (when Firebase client keys aren't configured) ----------
 @app.post("/api/auth/register")
 def demo_register(payload: DemoRegisterRequest) -> dict:
+    if not settings.DEMO_AUTH_SECRET:
+        raise HTTPException(status_code=503, detail="Demo authentication is not configured.")
     try:
         return storage_service.register_user(
             name=payload.name,
@@ -230,6 +232,8 @@ def demo_register(payload: DemoRegisterRequest) -> dict:
 
 @app.post("/api/auth/login")
 def demo_login(payload: DemoLoginRequest) -> dict:
+    if not settings.DEMO_AUTH_SECRET:
+        raise HTTPException(status_code=503, detail="Demo authentication is not configured.")
     try:
         return storage_service.login_user(email=payload.email, password=payload.password)
     except ValueError as exc:
